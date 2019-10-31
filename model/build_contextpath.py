@@ -4,7 +4,7 @@ from torchvision import models
 
 class resnet18(torch.nn.Module):
     def __init__(self, pretrained=True):
-        super().__init__()
+        super(resnet18, self).__init__()
         self.features = models.resnet18(pretrained=pretrained)
         self.conv1 = self.features.conv1
         self.bn1 = self.features.bn1
@@ -31,7 +31,7 @@ class resnet18(torch.nn.Module):
 
 class resnet101(torch.nn.Module):
     def __init__(self, pretrained=True):
-        super().__init__()
+        super(resnet101, self).__init__()
         self.features = models.resnet101(pretrained=pretrained)
         self.conv1 = self.features.conv1
         self.bn1 = self.features.bn1
