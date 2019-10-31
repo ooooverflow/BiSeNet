@@ -6,7 +6,7 @@ warnings.filterwarnings(action='ignore')
 
 class ConvBlock(torch.nn.Module):
     def __init__(self, in_channels, out_channels, kernel_size=3, stride=2,padding=1):
-        super().__init__()
+        super(ConvBlock, self).__init__()
         self.conv1 = nn.Conv2d(in_channels, out_channels, kernel_size=kernel_size, stride=stride, padding=padding, bias=False)
         self.bn = nn.BatchNorm2d(out_channels)
         self.relu = nn.ReLU()
@@ -17,7 +17,7 @@ class ConvBlock(torch.nn.Module):
 
 class Spatial_path(torch.nn.Module):
     def __init__(self):
-        super().__init__()
+        super(Spatial_path, self).__init__()
         self.convblock1 = ConvBlock(in_channels=3, out_channels=64)
         self.convblock2 = ConvBlock(in_channels=64, out_channels=128)
         self.convblock3 = ConvBlock(in_channels=128, out_channels=256)
@@ -30,7 +30,7 @@ class Spatial_path(torch.nn.Module):
 
 class AttentionRefinementModule(torch.nn.Module):
     def __init__(self, in_channels, out_channels):
-        super().__init__()
+        super(AttentionRefinementModule, self).__init__()
         self.conv = nn.Conv2d(in_channels, out_channels, kernel_size=1)
         self.bn = nn.BatchNorm2d(out_channels)
         self.sigmoid = nn.Sigmoid()
@@ -51,7 +51,7 @@ class AttentionRefinementModule(torch.nn.Module):
 
 class FeatureFusionModule(torch.nn.Module):
     def __init__(self, num_classes, in_channels):
-        super().__init__()
+        super(FeatureFusionModule, self).__init__()
         # self.in_channels = input_1.channels + input_2.channels
         # resnet101 3328 = 256(from context path) + 1024(from spatial path) + 2048(from spatial path)
         # resnet18  1024 = 256(from context path) + 256(from spatial path) + 512(from spatial path)
@@ -79,7 +79,7 @@ class FeatureFusionModule(torch.nn.Module):
 
 class BiSeNet(torch.nn.Module):
     def __init__(self, num_classes, context_path):
-        super().__init__()
+        super(BiSeNet, self).__init__()
         # build spatial path
         self.saptial_path = Spatial_path()
 
